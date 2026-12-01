@@ -1,0 +1,52 @@
+# Зависимости и сборка
+node_modules/
+dist/
+dist-ssr/
+coverage/
+
+# Логи
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Переменные окружения и локальные конфиги
+.env
+.env.*
+!.env.example
+*.local
+
+# База данных SQLite и локальные файлы Prisma
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+prisma/dev.db*
+
+# Кэш и временные файлы инструментов
+*.tsbuildinfo
+.eslintcache
+*.timestamp-*-*.mjs
+
+# Тестирование
+/cypress/videos/
+/cypress/screenshots/
+__screenshots__/
+
+# IDE и редакторы
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ОС
+.DS_Store
+Thumbs.db
+desktop.ini
