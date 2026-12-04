@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum WatchStatus {
+  watching
+  completed
+  plan_to_watch
+  on_hold
+  dropped
+}
+
+model AnimeCache {
+  id                     Int       @id @default(autoincrement())
+  malId                  Int       @unique
+  title                  String
+  titleEn                String?
+  titleJa                String?
+  synonymsJson           String?
+  synopsis               String?
+  mediaType              String?
+  airingStatus           String?
+  totalEpisodes          Int?
+  averageEpisodeDuration Int?
+  meanScore              Float?
+  rank                   Int?
+  popularity             Int?
+  startDate              String?
+  endDate                String?
+  seasonYear             Int?
+  seasonName             String?
+  posterUrl              String?
+  posterLargeUrl         String?
+  cachedAt               DateTime  @default(now())
+
+  genres     Genre[]
+  studios    Studio[]
+  watchEntry WatchEntry?
+}
+
+model Genre {
+  id     Int          @id
+  name   String
+  animes AnimeCache[]
+}
+
+model Studio {
+  id     Int          @id
+  name   String
+  animes AnimeCache[]
+}
+
+model WatchEntry {
+  id              Int           @id @default(autoincrement())
+  animeId         Int           @unique
+  anime           AnimeCache    @relation(fields: [animeId], references: [id], onDelete: Cascade)
+  status          WatchStatus   @default(plan_to_watch)
+  watchedEpisodes Int           @default(0)
+  score           Int?
+  isFavorite      Boolean       @default(false)
+  notes           String?
+  startedAt       DateTime?
+  finishedAt      DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  achievements Achievement[]
+}
+
+model Achievement {
+  id           Int          @id @default(autoincrement())
+  code         String       @unique
+  title        String
+  description  String
+  category     String
+  targetValue  Int
+  currentValue Int          @default(0)
+  unlockedAt   DateTime?
+
+  entries WatchEntry[]
+}
+
+model CatalogSnapshot {
+  key        String   @id
+  malIdsJson String
+  cachedAt   DateTime @default(now())
+}

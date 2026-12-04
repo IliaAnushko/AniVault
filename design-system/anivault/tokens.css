@@ -1,0 +1,91 @@
+/* Design Tokens for AniVault — Calibrated per MASTER.md */
+
+:root {
+  /* Typography */
+  --font-heading: 'Onest', system-ui, -apple-system, sans-serif;
+  --font-body: 'Golos Text', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Light Palette (Warm Editorial Paper) */
+  --color-background: #f6f4ef;
+  --color-surface-1: #ffffff;
+  --color-surface-2: #efece4;
+  --color-surface-3: #e5e1d6;
+  --color-glass: rgba(255, 255, 255, 0.82);
+
+  --color-foreground: #151821;
+  --color-muted-foreground: #5f6676;
+  --color-border: rgba(21, 24, 33, 0.1);
+  --color-border-strong: rgba(21, 24, 33, 0.18);
+  --color-highlight: rgba(255, 255, 255, 0.78);
+
+  /* Single Brand Accent (Vermilion, S < 80%) */
+  --color-accent: #c23b4d;
+  --color-accent-hover: #b13243;
+  --color-accent-soft: rgba(194, 59, 77, 0.12);
+  --color-on-accent: #ffffff;
+
+  /* Semantic Statuses (Desaturated) */
+  --color-status-watching: #2d7d6f;
+  --color-status-completed: #3d8b59;
+  --color-status-planned: #3d6b99;
+  --color-status-hold: #b87d2b;
+  --color-status-dropped: #b64a55;
+  --color-destructive: #c43c48;
+
+  /* Background-Tinted Shadows */
+  --shadow-sm: 0 1px 2px rgba(21, 24, 33, 0.05);
+  --shadow-md: 0 8px 24px -6px rgba(21, 24, 33, 0.09);
+  --shadow-lg: 0 20px 44px -12px rgba(21, 24, 33, 0.14);
+
+  /* Spacing Scale (Density 3/10 base) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Emil Kowalski Motion Curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.dark {
+  /* Dark Palette (Default — Deep Slate Ink, Never #000000) */
+  --color-background: #0b0e14;
+  --color-surface-1: #12161f;
+  --color-surface-2: #181d29;
+  --color-surface-3: #212838;
+  --color-glass: rgba(18, 22, 31, 0.78);
+
+  --color-foreground: #f3f1ec;
+  --color-muted-foreground: #969dae;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+  --color-highlight: rgba(255, 255, 255, 0.1);
+
+  --color-accent: #d6495b;
+  --color-accent-hover: #e05a6b;
+  --color-accent-soft: rgba(214, 73, 91, 0.16);
+  --color-on-accent: #ffffff;
+
+  --color-status-watching: #46a695;
+  --color-status-completed: #55ad75;
+  --color-status-planned: #5a8ec2;
+  --color-status-hold: #d19640;
+  --color-status-dropped: #cf636d;
+  --color-destructive: #d9535f;
+
+  --shadow-sm: 0 2px 6px rgba(4, 6, 10, 0.35);
+  --shadow-md: 0 12px 30px -8px rgba(4, 6, 10, 0.55);
+  --shadow-lg: 0 24px 56px -14px rgba(4, 6, 10, 0.72);
+}
