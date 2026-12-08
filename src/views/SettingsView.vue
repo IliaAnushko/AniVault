@@ -3,9 +3,11 @@ import { Sun, Moon } from '@lucide/vue'
 import { useAppStatusStore } from '@/stores/appStatus'
 import { useThemeStore } from '@/stores/theme'
 import { useSettingsBackup } from '@/composables/useSettingsBackup'
+import { useShikimoriImport } from '@/composables/useShikimoriImport'
 import { useDemoSeeder } from '@/composables/useEntryActions'
 import ConfirmModal from '@/components/common/ConfirmModal.vue'
 import SettingsMalStatusCard from '@/components/settings/SettingsMalStatusCard.vue'
+import SettingsShikimoriImport from '@/components/settings/SettingsShikimoriImport.vue'
 import SettingsBackupPanel from '@/components/settings/SettingsBackupPanel.vue'
 import SettingsHelpGuide from '@/components/settings/SettingsHelpGuide.vue'
 
@@ -26,6 +28,23 @@ const {
   triggerImport,
   executeImport,
 } = useSettingsBackup()
+
+const {
+  profileInput: shikiProfileInput,
+  loadingPreview: shikiLoadingPreview,
+  importing: shikiImporting,
+  importMode: shikiImportMode,
+  previewData: shikiPreviewData,
+  xmlFileName: shikiXmlFileName,
+  pendingXmlCount: shikiPendingXmlCount,
+  confirmReplaceOpen: shikiConfirmReplaceOpen,
+  fetchPreview: fetchShikimoriPreview,
+  clearPreview: clearShikimoriPreview,
+  handleXmlSelect: handleShikimoriXmlSelect,
+  triggerImport: triggerShikimoriImport,
+  executeImport: executeShikimoriImport,
+  cancelReplace: cancelShikimoriReplace,
+} = useShikimoriImport()
 
 const { seeding, seedDemo } = useDemoSeeder({
   successTitle: 'Демо-данные загружены',
@@ -48,7 +67,7 @@ const { seeding, seedDemo } = useDemoSeeder({
           Настройки и резервное копирование
         </h1>
         <p class="mt-1.5 text-sm" style="color: var(--color-muted-foreground)">
-          Диагностика MyAnimeList API v2, оформление, экспорт/импорт JSON и встроенная справка.
+          Диагностика MyAnimeList API v2, импорт из Shikimori, оформление и резервные копии JSON.
         </p>
       </div>
 
@@ -68,12 +87,28 @@ const { seeding, seedDemo } = useDemoSeeder({
     <section
       class="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_1fr] 2xl:grid-cols-[1.1fr_1.15fr_0.9fr] 2xl:items-start 2xl:gap-10"
     >
-      <SettingsMalStatusCard
-        :mal-info="malInfo"
-        :health="statusStore.health"
-        :checking="statusStore.checking"
-        @check="refreshDiagnostics(true)"
-      />
+      <div class="space-y-8">
+        <SettingsMalStatusCard
+          :mal-info="malInfo"
+          :health="statusStore.health"
+          :checking="statusStore.checking"
+          @check="refreshDiagnostics(true)"
+        />
+
+        <SettingsShikimoriImport
+          v-model:profile-input="shikiProfileInput"
+          v-model:import-mode="shikiImportMode"
+          :loading-preview="shikiLoadingPreview"
+          :importing="shikiImporting"
+          :preview-data="shikiPreviewData"
+          :xml-file-name="shikiXmlFileName"
+          :pending-xml-count="shikiPendingXmlCount"
+          @fetch-preview="fetchShikimoriPreview"
+          @clear-preview="clearShikimoriPreview"
+          @xml-select="handleShikimoriXmlSelect"
+          @trigger-import="triggerShikimoriImport"
+        />
+      </div>
 
       <SettingsBackupPanel
         v-model:import-mode="importMode"
@@ -99,6 +134,16 @@ const { seeding, seedDemo } = useDemoSeeder({
       :loading="importing"
       @cancel="confirmReplaceOpen = false"
       @confirm="executeImport"
+    />
+
+    <ConfirmModal
+      :open="shikiConfirmReplaceOpen"
+      title="Заменить библиотеку данными Shikimori?"
+      message="Все текущие записи вашего списка будут удалены и заменены импортированным списком Shikimori."
+      confirm-text="Заменить"
+      :loading="shikiImporting"
+      @cancel="cancelShikimoriReplace"
+      @confirm="executeShikimoriImport()"
     />
   </div>
 </template>

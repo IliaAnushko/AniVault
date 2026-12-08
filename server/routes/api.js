@@ -7,6 +7,7 @@ import * as libraryService from '../services/libraryService.js'
 import * as statsService from '../services/statsService.js'
 import * as achievementService from '../services/achievementService.js'
 import * as backupService from '../services/backupService.js'
+import * as shikimoriImportService from '../services/shikimoriImportService.js'
 import { seedDemoCatalogAndLibrary } from '../services/demoSeedService.js'
 
 const router = Router()
@@ -191,6 +192,37 @@ router.post(
     const mode = req.body?.mode || 'merge'
     const payload = req.body?.data ?? req.body
     const result = await backupService.importBackup(payload, { mode })
+    res.json(result)
+  }),
+)
+
+// Импорт профиля и XML-экспорта из Shikimori
+router.get(
+  '/import/shikimori/preview',
+  asyncHandler(async (req, res) => {
+    const result = await shikimoriImportService.previewShikimoriProfile(req.query.profile)
+    res.json(result)
+  }),
+)
+
+router.post(
+  '/import/shikimori',
+  asyncHandler(async (req, res) => {
+    const { profile, mode = 'merge', entries } = req.body || {}
+    const result = await shikimoriImportService.importShikimoriProfile({
+      profile,
+      mode,
+      entries,
+    })
+    res.json(result)
+  }),
+)
+
+router.post(
+  '/import/shikimori/xml',
+  asyncHandler(async (req, res) => {
+    const { xml, mode = 'merge' } = req.body || {}
+    const result = await shikimoriImportService.importShikimoriXml({ xml, mode })
     res.json(result)
   }),
 )

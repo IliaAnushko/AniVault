@@ -90,5 +90,14 @@ export const api = {
   importBackup: (data, mode = 'merge') =>
     request('/backup/import', { method: 'POST', body: { data, mode } }),
 
+  previewShikimoriProfile: (profile) =>
+    request('/import/shikimori/preview', { params: { profile } }),
+
+  importShikimoriProfile: (payload) =>
+    request('/import/shikimori', { method: 'POST', body: payload }),
+
+  importShikimoriXml: (xml, mode = 'merge') =>
+    request('/import/shikimori/xml', { method: 'POST', body: { xml, mode } }),
+
   seedDemo: () => request('/demo/seed', { method: 'POST' }),
 }
